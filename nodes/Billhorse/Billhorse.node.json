@@ -1,0 +1,32 @@
+{
+	"node": "n8n-nodes-billhorse.billhorse",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"alias": [
+		"e-invoice",
+		"einvoice",
+		"E-Rechnung",
+		"XRechnung",
+		"ZUGFeRD",
+		"Factur-X",
+		"Peppol",
+		"UBL",
+		"CII",
+		"FatturaPA",
+		"KSeF",
+		"Facturae"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/Billhorse/n8n-nodes-billhorse#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Billhorse/n8n-nodes-billhorse#readme"
+			}
+		]
+	}
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Generate and validate an e-invoice",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "invoice-data",
+      "name": "Invoice Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"number\": \"RE-2026-001\",\n  \"issueDate\": \"2026-01-15\",\n  \"dueDate\": \"2026-02-14\",\n  \"typeCode\": \"380\",\n  \"currency\": \"EUR\",\n  \"buyerReference\": \"04011000-12345-34\",\n  \"seller\": {\n    \"name\": \"Muster Verkäufer GmbH\",\n    \"vatId\": \"DE123456789\",\n    \"address\": {\n      \"line1\": \"Hauptstraße 1\",\n      \"city\": \"Berlin\",\n      \"postcode\": \"10115\",\n      \"country\": \"DE\"\n    },\n    \"contact\": {\n      \"name\": \"Erika Muster\",\n      \"phone\": \"+49 30 1234567\",\n      \"email\": \"billing@example.com\"\n    },\n    \"electronicAddress\": [\n      \"billing@example.com\",\n      \"EM\"\n    ]\n  },\n  \"buyer\": {\n    \"name\": \"Käufer AG\",\n    \"address\": {\n      \"line1\": \"Marktplatz 5\",\n      \"city\": \"München\",\n      \"postcode\": \"80331\",\n      \"country\": \"DE\"\n    },\n    \"electronicAddress\": [\n      \"invoices@example.org\",\n      \"EM\"\n    ]\n  },\n  \"deliveryDate\": \"2026-01-10\",\n  \"lines\": [\n    {\n      \"id\": \"1\",\n      \"name\": \"Consulting\",\n      \"quantity\": \"10\",\n      \"unitCode\": \"HUR\",\n      \"netPrice\": \"100.00\",\n      \"lineAmount\": \"1000.00\",\n      \"vatCategory\": \"S\",\n      \"vatRate\": \"19\"\n    }\n  ],\n  \"vat\": [\n    {\n      \"category\": \"S\",\n      \"rate\": \"19\",\n      \"taxable\": \"1000.00\",\n      \"tax\": \"190.00\"\n    }\n  ],\n  \"totals\": {\n    \"lineTotal\": \"1000.00\",\n    \"taxBasis\": \"1000.00\",\n    \"taxTotal\": \"190.00\",\n    \"grandTotal\": \"1190.00\",\n    \"due\": \"1190.00\"\n  },\n  \"payment\": {\n    \"typeCode\": \"58\",\n    \"iban\": \"DE89370400440532013000\"\n  }\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "generate-xrechnung",
+      "name": "Generate XRechnung",
+      "type": "n8n-nodes-billhorse.billhorse",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "generate",
+        "format": "xrechnung"
+      }
+    },
+    {
+      "id": "validate",
+      "name": "Validate",
+      "type": "n8n-nodes-billhorse.billhorse",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "validate"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Invoice Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice Data": {
+      "main": [
+        [
+          {
+            "node": "Generate XRechnung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate XRechnung": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

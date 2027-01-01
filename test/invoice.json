@@ -1,0 +1,42 @@
+{
+  "number": "RE-2026-001",
+  "issueDate": "2026-01-15",
+  "dueDate": "2026-02-14",
+  "typeCode": "380",
+  "currency": "EUR",
+  "buyerReference": "04011000-12345-34",
+  "seller": {
+    "name": "Muster Verkäufer GmbH",
+    "vatId": "DE123456789",
+    "address": { "line1": "Hauptstraße 1", "city": "Berlin", "postcode": "10115", "country": "DE" },
+    "contact": { "name": "Erika Muster", "phone": "+49 30 1234567", "email": "billing@example.com" },
+    "electronicAddress": ["billing@example.com", "EM"]
+  },
+  "buyer": {
+    "name": "Käufer AG",
+    "address": { "line1": "Marktplatz 5", "city": "München", "postcode": "80331", "country": "DE" },
+    "electronicAddress": ["invoices@example.org", "EM"]
+  },
+  "deliveryDate": "2026-01-10",
+  "lines": [
+    {
+      "id": "1",
+      "name": "Consulting",
+      "quantity": "10",
+      "unitCode": "HUR",
+      "netPrice": "100.00",
+      "lineAmount": "1000.00",
+      "vatCategory": "S",
+      "vatRate": "19"
+    }
+  ],
+  "vat": [{ "category": "S", "rate": "19", "taxable": "1000.00", "tax": "190.00" }],
+  "totals": {
+    "lineTotal": "1000.00",
+    "taxBasis": "1000.00",
+    "taxTotal": "190.00",
+    "grandTotal": "1190.00",
+    "due": "1190.00"
+  },
+  "payment": { "typeCode": "58", "iban": "DE89370400440532013000" }
+}

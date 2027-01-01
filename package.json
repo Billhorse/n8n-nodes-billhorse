@@ -1,0 +1,64 @@
+{
+	"name": "n8n-nodes-billhorse",
+	"version": "0.1.0",
+	"description": "n8n node to validate, read, convert and generate e-invoices: XRechnung, ZUGFeRD, Factur-X, Peppol, FatturaPA, KSeF FA(3) and Facturae",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"e-invoice",
+		"e-invoicing",
+		"einvoice",
+		"e-rechnung",
+		"xrechnung",
+		"zugferd",
+		"factur-x",
+		"peppol",
+		"en16931",
+		"fatturapa",
+		"ksef",
+		"facturae"
+	],
+	"license": "MIT",
+	"homepage": "https://billhorse.com",
+	"bugs": "https://github.com/Billhorse/n8n-nodes-billhorse/issues",
+	"author": {
+		"name": "Billhorse",
+		"email": "hello@billhorse.com",
+		"url": "https://billhorse.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Billhorse/n8n-nodes-billhorse.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease",
+		"dev": "n8n-node dev"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/BillhorseApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Billhorse/Billhorse.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.5",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
