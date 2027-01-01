@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-billhorse",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node to validate, read, convert and generate e-invoices: XRechnung, ZUGFeRD, Factur-X, Peppol, FatturaPA, KSeF FA(3) and Facturae",
 	"keywords": [
 		"n8n-community-node-package",
